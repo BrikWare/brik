@@ -69,10 +69,35 @@ void test_resizing_and_integrity(void) {
 }
 
 
+void test_duplicate_entry(void) {
+    Arena* arena = arena_create(ARENA_CHUNK_SIZE);
+    HashMap* hash_map = create_hash_map(arena, 8);
+
+    char* key = "dup";
+    const uint32_t old = 8;
+    const uint32_t new = 16;
+
+    hash_map_insert(hash_map, key, old);
+
+    MapResult result = hash_map_get(hash_map, key);
+    assert(result.is_valid == true);
+    assert(result.value == old);
+
+    hash_map_insert(hash_map, key, new);
+    result = hash_map_get(hash_map, key);
+    assert(result.is_valid == true);
+    assert(result.value == new);
+
+    arena_destroy(arena);
+    printf("PASS: test_duplicate_entry\n");
+}
+
+
 void run_hash_map_tests(void) {
     printf("\n----------Hash Map Tests----------\n");
     insert_get();
     get_non_existing_entry();
     test_resizing_and_integrity();
+    test_duplicate_entry();
     printf("----------------------------------\n");
 }

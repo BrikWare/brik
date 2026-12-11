@@ -70,8 +70,16 @@ void hash_map_insert(HashMap* hash_map, char* str, const uint32_t value) {
             hash_map->entries[hash].key = str;
             hash_map->entries[hash].value = value;
             ++hash_map->count;
-            break;
+            return;
         }
+
+        // check for a duplicate entry while looping through the map.
+        // if one is found, its value is updated, otherwise a new entry is added
+        if (strcmp(str, hash_map->entries[hash].key) == 0) {
+            hash_map->entries[hash].value = value;
+            return;
+        }
+
         hash = (hash + 1) % hash_map->capacity; // increment the hash and modulo to loop around the hash_map
     }
 }
